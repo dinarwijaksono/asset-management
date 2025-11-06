@@ -1,0 +1,41 @@
+@startuml
+
+entity "users" as users {
+  +id : PK
+  --
+  name : VARCHAR
+  email : VARCHAR
+  password : VARCHAR
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+entity "items" as items {
+  +id : PK
+  --
+  item_code : VARCHAR <<unique>>
+  name : VARCHAR
+  serial_number : VARCHAR NULLABEL
+  purchase_date : DATE
+  purchase_cost : DECIMAL
+  purchase_from : VARCHAR
+  notes : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+  --
+  #category_id : FK
+}
+
+entity "categories" as categories {
+  +id : PK
+  --
+  name : VARCHAR
+  description : TEXT
+  created_at : TIMESTAMP
+  updated_at : TIMESTAMP
+}
+
+' Relationships
+categories ||--o{ items : "has"
+
+@enduml
