@@ -11,3 +11,4 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/category', [CategoryController::class, 'store'])->middleware('auth:sanctum');
+Route::get('/category', [CategoryController::class, 'index'])->middleware('auth:sanctum');

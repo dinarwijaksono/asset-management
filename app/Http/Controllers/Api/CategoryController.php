@@ -28,4 +28,11 @@ class CategoryController extends Controller
 
         return response()->json($category, 201);
     }
+
+    public function index()
+    {
+        $categories = $this->categoryService->getAll();
+
+        return response()->json($categories);
+    }
 }

@@ -21,4 +21,9 @@ class CategoryService
 
         return Category::create($validator->validated());
     }
+
+    public function getAll()
+    {
+        return Category::all();
+    }
 }
