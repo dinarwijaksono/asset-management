@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCategoryRequest;
+use App\Models\Category;
 use App\Services\CategoryService;
 use Illuminate\Http\JsonResponse;
 
@@ -34,5 +35,18 @@ class CategoryController extends Controller
         $categories = $this->categoryService->getAll();
 
         return response()->json($categories);
+    }
+
+    public function destroy($id)
+    {
+        $category = Category::find($id);
+
+        if (!$category) {
+            return response()->json(['message' => 'Kategori tidak ditemukan.'], 404);
+        }
+
+        $this->categoryService->delete($category);
+
+        return response()->json(['message' => 'Kategori berhasil dihapus.'], 200);
     }
 }

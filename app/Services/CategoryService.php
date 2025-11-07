@@ -26,4 +26,9 @@ class CategoryService
     {
         return Category::all();
     }
+
+    public function delete(Category $category)
+    {
+        $category->delete();
+    }
 }
