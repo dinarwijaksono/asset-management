@@ -12,4 +12,5 @@ Route::post('/login', [AuthController::class, 'login']);
 
 Route::post('/category', [CategoryController::class, 'store'])->middleware('auth:sanctum');
 Route::get('/category', [CategoryController::class, 'index'])->middleware('auth:sanctum');
+Route::put('/category/{id}', [CategoryController::class, 'update'])->middleware('auth:sanctum');
 Route::delete('/category/{id}', [CategoryController::class, 'destroy'])->middleware('auth:sanctum');

@@ -27,6 +27,13 @@ class CategoryService
         return Category::all();
     }
 
+    public function update(Category $category, $data): Category
+    {
+        $category->update($data);
+
+        return $category;
+    }
+
     public function delete(Category $category)
     {
         $category->delete();
