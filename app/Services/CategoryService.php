@@ -24,7 +24,7 @@ class CategoryService
 
     public function getAll()
     {
-        return Category::all();
+        return Category::with('items')->get();
     }
 
     public function update(Category $category, $data): Category
